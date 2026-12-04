@@ -1,0 +1,39 @@
+spring:
+  application:
+        name: playlist-api
+  datasource:
+    url: jdbc:h2:mem:playlists;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: create-drop             #crée les tables au démarrage, puis les supprime quand l'application s'arrête
+    open-in-view: true
+    defer-datasource-initialization: true
+    show-sql: true
+
+server:
+  port: 8080
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+        ORM:
+          jdbc:
+            bind: TRACE               #pour voir les valeurs des paramètres des requêtes
+
+playlist:
+  compatible-genres:
+    rock: [metal, blues]
+    pop: [dance, electronic]
+    dance: [electronic]
+    jazz: [blues]
